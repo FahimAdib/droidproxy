@@ -313,7 +313,6 @@ class ThinkingProxy {
                 }
                 if let result = rewriteCursorModelAlias(jsonString: modifiedBody, fields: requestFields) {
                     modifiedBody = result
-                    requestFields = inspectRequestJSONFields(in: modifiedBody)
                 }
                 forwardToCursor(method: method, path: rewrittenPath, version: httpVersion, headers: headers, body: modifiedBody, originalConnection: connection)
                 return
